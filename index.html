@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOHA MIRAJI — Qizilqum Geotermal Ko'li va Suv Osti Kapsulalari</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        sand: {
+                            50: '#FAF7F2',
+                            100: '#F3ECE0',
+                            200: '#E5D8C3',
+                            300: '#D2BD9C',
+                            800: '#4A3D2F',
+                            900: '#261F18',
+                        },
+                        lagoon: {
+                            500: '#16878C',
+                            600: '#0E6B70',
+                            900: '#083B3E',
+                        },
+                        clay: {
+                            500: '#C45D3E',
+                            600: '#A6482B',
+                        }
+                    },
+                    animation: {
+                        'ripple': 'ripple 3s infinite cubic-bezier(0, 0.2, 0.8, 1)',
+                        'slow-spin': 'spin 24s linear infinite',
+                    },
+                    keyframes: {
+                        ripple: {
+                            '0%': { transform: 'scale(0.8)', opacity: '1' },
+                            '100%': { transform: 'scale(2.4)', opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D2BD9C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #16878C;
+        }
+
+        .editorial-border {
+            border-color: rgba(38, 31, 24, 0.12);
+        }
+
+        .dune-pattern {
+            background-image: radial-gradient(rgba(196, 93, 62, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Perforated Ticket Edge Effect */
+        .ticket-divider {
+            position: relative;
+        }
+        .ticket-divider::before,
+        .ticket-divider::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: #FAF7F2;
+            border-radius: 9999px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 1px solid rgba(38, 31, 24, 0.12);
+        }
+        .ticket-divider::before {
+            left: -13px;
+        }
+        .ticket-divider::after {
+            right: -13px;
+        }
+    </style>
+</head>
+<body class="bg-sand-50 text-sand-900 font-sans antialiased selection:bg-lagoon-500 selection:text-white overflow-x-hidden">
+
+    <!-- ================= TOP EDITORIAL BAR & NAVBAR ================= -->
+    <div class="bg-lagoon-900 text-sand-100 text-[11px] uppercase tracking-[0.2em] py-2 px-4 text-center font-medium">
+        <span>Qizilqum Geotermal Vohasi • 40°22'N 63°34'E • Suv harorati yil bo'yi +34°C</span>
+    </div>
+
+    <header id="navbar" class="sticky top-0 z-50 bg-sand-50/90 backdrop-blur-md border-b editorial-border transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full border border-sand-900/20 flex items-center justify-center bg-sand-100 text-lagoon-600 group-hover:bg-lagoon-600 group-hover:text-white transition-colors">
+                    <i class="fa-solid fa-water text-base"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl font-bold tracking-wide text-sand-900 block leading-none">VOHA MIRAJI</span>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-clay-500 font-semibold">Qum & Suv Osti Kurorti</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-sand-800">
+                <a href="#xarita" class="hover:text-lagoon-600 transition-colors">Interaktiv Xarita</a>
+                <a href="#maskanlar" class="hover:text-lagoon-600 transition-colors">Suv Osti & Qum Villalar</a>
+                <a href="#kun-tartibi" class="hover:text-lagoon-600 transition-colors">Sarguzashtlar</a>
+                <a href="#chipta" class="hover:text-lagoon-600 transition-colors">Raqamli Chipta</a>
+            </nav>
+
+            <!-- Action Button & Mobile Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="#chipta" class="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-sand-900 hover:bg-lagoon-600 text-sand-50 text-xs uppercase tracking-widest font-semibold transition-colors">
+                    <span>Ekspeditsiyani bron qilish</span>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Menyu" class="md:hidden p-2.5 rounded-xl border editorial-border text-sand-900">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-sand-100 border-b editorial-border px-4 py-5 space-y-3">
+            <a href="#xarita" class="mobile-link block py-2 text-sm font-medium text-sand-900">Interaktiv Voha Xaritasi</a>
+            <a href="#maskanlar" class="mobile-link block py-2 text-sm font-medium text-sand-900">Suv Osti & Qum Villalar</a>
+            <a href="#kun-tartibi" class="mobile-link block py-2 text-sm font-medium text-sand-900">Sarguzashtlar va Kun Tartibi</a>
+            <a href="#chipta" class="mobile-link block py-3 rounded-xl bg-lagoon-600 text-white text-center text-sm font-semibold">Raqamli Chipta Olish</a>
+        </div>
+    </header>
+
+    <!-- ================= EDITORIAL HERO SECTION ================= -->
+    <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 dune-pattern border-b editorial-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Editorial Typography -->
+                <div class="lg:col-span-6 space-y-7">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sand-100 border editorial-border text-xs font-semibold uppercase tracking-widest text-clay-600">
+                        <span class="w-2 h-2 rounded-full bg-lagoon-500"></span>
+                        <span>O'zbekistondagi ilk suv osti va sahro kurorti</span>
+                    </div>
+
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-sand-900 leading-[1.05]">
+                        Oltin barxanlar bag'ridagi <br>
+                        <span class="italic font-medium text-lagoon-600">feruza suv osti</span> dunyosi
+                    </h1>
+
+                    <p class="text-sand-800 text-base sm:text-lg leading-relaxed max-w-xl font-normal">
+                        Qizilqum sahrosining qoq markazida joylashgan qadimiy mineral geotermal ko'l tubidagi shisha kapsulalarda tunang. Tashqarida cheksiz qum dengizi, derazangiz ortida esa sokin ko'l osti hayoti.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#xarita" class="px-8 py-4 rounded-full bg-lagoon-600 hover:bg-lagoon-900 text-white font-semibold text-sm tracking-wide transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-lagoon-600/20">
+                            <i class="fa-regular fa-compass text-base"></i>
+                            <span>Voha xaritasini o'rganish</span>
+                        </a>
+                        <a href="#chipta" class="px-8 py-4 rounded-full bg-sand-100 hover:bg-sand-200 border editorial-border text-sand-900 font-semibold text-sm tracking-wide transition-all flex items-center justify-center gap-2">
+                            <span>Chipta yaratish</span>
+                            <i class="fa-solid fa-arrow-right text-xs text-clay-500"></i>
+                        </a>
+                    </div>
+
+                    <!-- Editorial Stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t editorial-border">
+                        <div>
+                            <span class="font-serif text-3xl sm:text-4xl font-bold text-sand-900 block">-6 metr</span>
+                            <span class="text-xs text-sand-800/75 mt-1 block">Ko'l tubidagi shisha xonalar</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-3xl sm:text-4xl font-bold text-lagoon-600 block">+34°C</span>
+                            <span class="text-xs text-sand-800/75 mt-1 block">Tabiiy mineral issiq suv</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-3xl sm:text-4xl font-bold text-clay-500 block">14 ta</span>
+                            <span class="text-xs text-sand-800/75 mt-1 block">Eksklyuziv xususiy maskan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Archway Visual Showcase -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-t-[14rem] rounded-b-3xl overflow-hidden border-4 border-white shadow-2xl aspect-[4/5] max-w-lg mx-auto">
+                        <img 
+                            src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1100&q=85" 
+                            onerror="this.src='https://placehold.co/800x1000/E5D8C3/0E6B70?text=VOHA+MIRAJI'"
+                            alt="Sahro vohasidagi feruza suv va dam olish maskani" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-sand-900/70 via-transparent to-transparent"></div>
+                        
+                        <!-- Floating Editorial Caption Card -->
+                        <div class="absolute bottom-6 left-6 right-6 bg-sand-50/95 backdrop-blur-md p-5 rounded-2xl border editorial-border shadow-lg">
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-widest text-lagoon-600 font-bold">Eksklyuziv Lokatsiya</span>
+                                    <h3 class="font-serif text-xl font-bold text-sand-900 mt-0.5">Marjon Suv Osti Kapsulasi</h3>
+                                    <p class="text-xs text-sand-800/80 mt-1">180° akril gumbaz va shaxsiy ko'l pieri</p>
+                                </div>
+                                <a href="#maskanlar" class="w-11 h-11 rounded-full bg-sand-900 text-white flex items-center justify-center shrink-0 hover:bg-lagoon-600 transition-colors">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= INTERACTIVE OASIS MAP SECTION ================= -->
+    <section id="xarita" class="py-24 bg-sand-100/70 border-b editorial-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-lagoon-600 text-xs font-bold uppercase tracking-[0.2em] block mb-2">Interaktiv Navigatsiya</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-bold text-sand-900">Voha Hududi Xaritasi</h2>
+                </div>
+                <p class="text-sand-800 max-w-md text-sm">
+                    Xaritadagi pulsatsiyalanuvchi nuqtalarni bosing va har bir noodatiy maskanning chuqurligi, harorati hamda 360° ko'rinish tafsilotlari bilan tanishing.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Interactive SVG Oasis Map -->
+                <div class="lg:col-span-7 bg-[#EFE5D4] rounded-3xl border editorial-border p-4 sm:p-6 relative overflow-hidden min-h-[420px] flex items-center justify-center shadow-inner">
+                    <!-- Decorative Topographic SVG Map -->
+                    <svg viewBox="0 0 800 520" class="w-full h-auto rounded-2xl select-none" aria-label="Voha Miraji Interaktiv Xaritasi">
+                        <!-- Desert Sand Base -->
+                        <rect width="800" height="520" fill="#EADBC2" rx="16"/>
+                        
+                        <!-- Topographic Dune Contours -->
+                        <path d="M-20,120 Q180,40 350,130 T750,90" fill="none" stroke="#D5C09E" stroke-width="2" stroke-dasharray="6 6"/>
+                        <path d="M40,420 Q240,330 460,440 T820,380" fill="none" stroke="#D5C09E" stroke-width="2"/>
+                        <path d="M520,20 Q640,160 790,220" fill="none" stroke="#D5C09E" stroke-width="1.5"/>
+                        
+                        <!-- Sand Dunes Illustration -->
+                        <path d="M40,140 C130,80 210,160 300,110 C210,170 120,165 40,140 Z" fill="#DFCCA9"/>
+                        <path d="M540,410 C620,350 700,430 770,385 C690,440 610,435 540,410 Z" fill="#DFCCA9"/>
+
+                        <!-- Geothermal Turquoise Lagoon Shape -->
+                        <path d="M220,260 C210,180 320,130 430,155 C540,180 610,230 570,310 C530,390 380,400 290,360 C225,330 230,310 220,260 Z" fill="#16878C" opacity="0.22"/>
+                        <path d="M245,260 C238,195 330,152 425,172 C520,192 578,235 545,302 C512,368 380,378 302,342 C248,318 252,300 245,260 Z" fill="#16878C" opacity="0.88"/>
+                        
+                        <!-- Wooden Pier Bridge -->
+                        <line x1="250" y1="265" x2="385" y2="255" stroke="#8C6239" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="455" y1="180" x2="485" y2="125" stroke="#8C6239" stroke-width="5" stroke-linecap="round"/>
+
+                        <!-- Compass Rose -->
+                        <g transform="translate(720, 75)" opacity="0.65">
+                            <circle cx="0" cy="0" r="26" fill="none" stroke="#4A3D2F" stroke-width="1"/>
+                            <text x="0" y="-32" text-anchor="middle" font-size="10" fill="#4A3D2F" font-weight="bold">SH</text>
+                            <polygon points="0,-20 4,0 0,20 -4,0" fill="#C45D3E"/>
+                        </g>
+
+                        <!-- Map Labels -->
+                        <text x="395" y="295" text-anchor="middle" font-size="12" fill="#FAF7F2" font-weight="600" letter-spacing="2">GEOTERMAL KO'L</text>
+                        <text x="145" y="95" text-anchor="middle" font-size="11" fill="#78634B" font-weight="600" letter-spacing="2">OLTIN BARXANLAR</text>
+                    </svg>
+
+                    <!-- Interactive HTML Hotspot Pins Overlay -->
+                    <!-- Pin 1: Underwater Capsule -->
+                    <button type="button" data-spot="underwater" class="map-pin active group absolute top-[46%] left-[47%] -translate-x-1/2 -translate-y-1/2 focus:outline-none">
+                        <span class="absolute inset-0 rounded-full bg-white animate-ripple"></span>
+                        <span class="relative w-10 h-10 rounded-full bg-sand-900 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold group-hover:scale-110 transition-transform">
+                            01
+                        </span>
+                    </button>
+
+                    <!-- Pin 2: Subterranean Dune Villa -->
+                    <button type="button" data-spot="dune" class="map-pin group absolute top-[32%] left-[22%] -translate-x-1/2 -translate-y-1/2 focus:outline-none">
+                        <span class="relative w-10 h-10 rounded-full bg-clay-500 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold group-hover:scale-110 transition-transform">
+                            02
+                        </span>
+                    </button>
+
+                    <!-- Pin 3: Floating Salt Pavilion -->
+                    <button type="button" data-spot="floating" class="map-pin group absolute top-[35%] left-[63%] -translate-x-1/2 -translate-y-1/2 focus:outline-none">
+                        <span class="relative w-10 h-10 rounded-full bg-lagoon-900 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold group-hover:scale-110 transition-transform">
+                            03
+                        </span>
+                    </button>
+
+                    <!-- Pin 4: Crater Observatory -->
+                    <button type="button" data-spot="crater" class="map-pin group absolute top-[74%] left-[72%] -translate-x-1/2 -translate-y-1/2 focus:outline-none">
+                        <span class="relative w-10 h-10 rounded-full bg-sand-800 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold group-hover:scale-110 transition-transform">
+                            04
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Right Inspector Panel for Selected Map Spot -->
+                <div class="lg:col-span-5 bg-sand-50 rounded-3xl border editorial-border p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span id="spot-badge" class="px-3 py-1 rounded-full bg-lagoon-500/10 text-lagoon-600 text-xs font-bold uppercase tracking-wider">Nuqta #01 • Suv Osti</span>
+                            <span id="spot-depth" class="text-xs font-semibold text-sand-800"><i class="fa-solid fa-layer-group text-clay-500 mr-1"></i> Chuqurlik: -6 metr</span>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden h-52 mb-6 border editorial-border">
+                            <img 
+                                id="spot-image" 
+                                src="https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?auto=format&fit=crop&w=800&q=80" 
+                                onerror="this.src='https://placehold.co/600x400/E5D8C3/0E6B70?text=Suv+Osti+Kapsula'"
+                                alt="Tanlangan voha nuqtasi" 
+                                class="w-full h-full object-cover transition-all duration-500"
+                            >
+                        </div>
+
+                        <h3 id="spot-title" class="font-serif text-3xl font-bold text-sand-900 mb-3">Marjon Suv Osti Kapsulasi</h3>
+                        <p id="spot-desc" class="text-sand-800 text-sm leading-relaxed mb-6">
+                            Geotermal ko'l tubida joylashgan, qalinligi 12 sm bo'lgan shaffof akril gumbazli yotoqxona. Kechasi maxsus suv osti yoritgichlari yoqilganda, ko'l baliqlari va mineral marjonlar xonangiz atrofida suzib yuradi.
+                        </p>
+
+                        <!-- Telemetry Indicators -->
+                        <div class="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-sand-100 border editorial-border mb-6">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-sand-800/70 block">Mikroiqlim</span>
+                                <span id="spot-climate" class="text-sm font-bold text-sand-900">+23°C (Sokin)</span>
+                            </div>
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-sand-800/70 block">Asosiy manzara</span>
+                                <span id="spot-view" class="text-sm font-bold text-lagoon-600">180° Suv osti ko'li</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="spot-book-btn" type="button" class="w-full py-3.5 rounded-xl bg-sand-900 hover:bg-lagoon-600 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                        <span>Ushbu maskanni tanlash</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NOODATIY MASKANLAR KATALOGI ================= -->
+    <section id="maskanlar" class="py-24 border-b editorial-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-clay-500 text-xs font-bold uppercase tracking-[0.2em] block mb-2">Me'moriy kolleksiya</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-sand-900 mb-4">To'rt Noyob Yashash Muhiti</h2>
+                <p class="text-sand-800 text-sm sm:text-base">
+                    Har bir maskan Qizilqumning ekstremal iqlimiga moslashtirilgan avtonom muhandislik durdonasidir.
+                </p>
+            </div>
+
+            <div id="villas-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KUN TARTIBI VA SARGUZASHTLAR ================= -->
+    <section id="kun-tartibi" class="py-24 bg-sand-100/60 border-b editorial-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div>
+                    <span class="text-lagoon-600 text-xs font-bold uppercase tracking-[0.2em] block mb-2">Voha ritmi</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-bold text-sand-900">Bir Kunlik Ekspeditsiya</h2>
+                </div>
+                <p class="text-sand-800 max-w-md text-sm">
+                    Sahro quyoshi va geotermal suv haroratiga moslab tuzilgan mualliflik tajribalar jadvali.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Adventure 1 -->
+                <div class="bg-sand-50 rounded-3xl p-7 border editorial-border flex flex-col justify-between hover:border-lagoon-500 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-serif text-2xl font-bold text-clay-500">09:30</span>
+                            <span class="w-11 h-11 rounded-full bg-clay-500/10 text-clay-500 flex items-center justify-center">
+                                <i class="fa-solid fa-sun"></i>
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-sand-900 mb-3">Issiq Qum Terapiyasi (Psammoterapiya)</h3>
+                        <p class="text-sand-800 text-sm leading-relaxed mb-6">
+                            Mineral tarkibga boy oltin Qizilqum qumlariga ko'milish va shifobaxsh saksovul damlamasi bilan sog'lomlashtiruvchi marosim.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t editorial-border flex items-center justify-between text-xs font-semibold">
+                        <span class="text-sand-800/70">Davomiyligi: 90 daqiqa</span>
+                        <span class="text-lagoon-600">+320,000 so'm</span>
+                    </div>
+                </div>
+
+                <!-- Adventure 2 -->
+                <div class="bg-sand-50 rounded-3xl p-7 border editorial-border flex flex-col justify-between hover:border-lagoon-500 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-serif text-2xl font-bold text-lagoon-600">19:00</span>
+                            <span class="w-11 h-11 rounded-full bg-lagoon-500/10 text-lagoon-600 flex items-center justify-center">
+                                <i class="fa-solid fa-utensils"></i>
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-sand-900 mb-3">Tuzli G'or Osti Restorani</h3>
+                        <p class="text-sand-800 text-sm leading-relaxed mb-6">
+                            Ko'l sathidan pastda joylashgan tabiiy tuz gumbazli zalda ko'mir cho'g'ida pishirilgan sahro taomlari va gastronomik kechki ovqat.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t editorial-border flex items-center justify-between text-xs font-semibold">
+                        <span class="text-sand-800/70">5 bosqichli menyu</span>
+                        <span class="text-lagoon-600">+580,000 so'm</span>
+                    </div>
+                </div>
+
+                <!-- Adventure 3 -->
+                <div class="bg-sand-50 rounded-3xl p-7 border editorial-border flex flex-col justify-between hover:border-lagoon-500 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-serif text-2xl font-bold text-sand-900">22:30</span>
+                            <span class="w-11 h-11 rounded-full bg-sand-900/10 text-sand-900 flex items-center justify-center">
+                                <i class="fa-solid fa-moon"></i>
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-sand-900 mb-3">Oq Tuyalarda Tungi Karvon</h3>
+                        <p class="text-sand-800 text-sm leading-relaxed mb-6">
+                            Oy nurida tovlanayotgan barxanlar bo'ylab sokin tungi sayr va qadimiy quduq yonida jonli dutor sadosi ostida choy marosimi.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t editorial-border flex items-center justify-between text-xs font-semibold">
+                        <span class="text-sand-800/70">Yo'lboshchi hamrohligida</span>
+                        <span class="text-lagoon-600">+400,000 so'm</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= INTERACTIVE BOARDING PASS GENERATOR ================= -->
+    <section id="chipta" class="py-24 dune-pattern">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-lagoon-600 text-xs font-bold uppercase tracking-[0.2em] block mb-2">Ekspeditsiya ruxsatnomasi</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-sand-900 mb-4">Shaxsiy Raqamli Chiptangizni Yarating</h2>
+                <p class="text-sand-800 text-sm sm:text-base">
+                    Ma'lumotlarni kiriting — o'ng tomonda sizning maxsus <strong>Voha Miraji</strong> elektron vaucheringiz real vaqtda shakllanadi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Left: Input Form -->
+                <form id="expedition-form" class="lg:col-span-6 bg-sand-50 rounded-3xl p-6 sm:p-8 border editorial-border shadow-sm space-y-5">
+                    <div>
+                        <label for="villa-select" class="block text-xs font-bold uppercase tracking-wider text-sand-800 mb-2">Maskan turini tanlang</label>
+                        <select id="villa-select" class="w-full px-4 py-3.5 rounded-xl bg-sand-100 border editorial-border text-sand-900 font-medium focus:outline-none focus:border-lagoon-600">
+                            <!-- Populated via JS -->
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="traveler-name" class="block text-xs font-bold uppercase tracking-wider text-sand-800 mb-2">Mehmon ismi</label>
+                            <input type="text" id="traveler-name" placeholder="Aziza Sodiqova" value="Aziza Sodiqova" required class="w-full px-4 py-3 rounded-xl bg-sand-100 border editorial-border text-sand-900 focus:outline-none focus:border-lagoon-600">
+                        </div>
+                        <div>
+                            <label for="traveler-phone" class="block text-xs font-bold uppercase tracking-wider text-sand-800 mb-2">Telefon raqami</label>
+                            <input type="tel" id="traveler-phone" placeholder="+998 90 987 65 43" required class="w-full px-4 py-3 rounded-xl bg-sand-100 border editorial-border text-sand-900 focus:outline-none focus:border-lagoon-600">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="arrival-date" class="block text-xs font-bold uppercase tracking-wider text-sand-800 mb-2">Kelish sanasi</label>
+                            <input type="date" id="arrival-date" required class="w-full px-4 py-3 rounded-xl bg-sand-100 border editorial-border text-sand-900 focus:outline-none focus:border-lagoon-600">
+                        </div>
+                        <div>
+                            <label for="stay-days" class="block text-xs font-bold uppercase tracking-wider text-sand-800 mb-2">Tunlar soni</label>
+                            <div class="flex items-center bg-sand-100 border editorial-border rounded-xl px-2">
+                                <button type="button" id="minus-day" class="p-3 text-sand-800 hover:text-lagoon-600"><i class="fa-solid fa-minus text-xs"></i></button>
+                                <input type="number" id="stay-days" value="2" min="1" max="10" readonly class="w-full text-center bg-transparent font-bold text-sand-900 focus:outline-none">
+                                <button type="button" id="plus-day" class="p-3 text-sand-800 hover:text-lagoon-600"><i class="fa-solid fa-plus text-xs"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optional Experiences -->
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-sand-800 mb-2">Qo'shimcha ekspeditsiyalar</span>
+                        <div class="space-y-2.5">
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-sand-100/80 border editorial-border cursor-pointer hover:border-lagoon-500">
+                                <span class="flex items-center gap-2.5 text-sm text-sand-900">
+                                    <input type="checkbox" class="exp-check accent-lagoon-600 w-4 h-4" data-cost="320000" data-label="Qum terapiyasi">
+                                    <span>Issiq qum terapiyasi</span>
+                                </span>
+                                <span class="text-xs font-bold text-lagoon-600">+320,000 so'm</span>
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-sand-100/80 border editorial-border cursor-pointer hover:border-lagoon-500">
+                                <span class="flex items-center gap-2.5 text-sm text-sand-900">
+                                    <input type="checkbox" class="exp-check accent-lagoon-600 w-4 h-4" data-cost="580000" data-label="G'or restorani">
+                                    <span>Tuzli g'or osti restorani</span>
+                                </span>
+                                <span class="text-xs font-bold text-lagoon-600">+580,000 so'm</span>
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-sand-100/80 border editorial-border cursor-pointer hover:border-lagoon-500">
+                                <span class="flex items-center gap-2.5 text-sm text-sand-900">
+                                    <input type="checkbox" class="exp-check accent-lagoon-600 w-4 h-4" data-cost="400000" data-label="Tungi karvon">
+                                    <span>Oq tuyalarda tungi karvon</span>
+                                </span>
+                                <span class="text-xs font-bold text-lagoon-600">+400,000 so'm</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl bg-lagoon-600 hover:bg-lagoon-900 text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-lagoon-600/20 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-ticket"></i>
+                        <span>Chiptani rasmiylashtirish</span>
+                    </button>
+                </form>
+
+                <!-- Right: Live Digital Boarding Pass Preview -->
+                <div class="lg:col-span-6">
+                    <div id="boarding-pass" class="bg-white rounded-3xl border editorial-border shadow-xl overflow-hidden">
+                        <!-- Top Turquoise Header -->
+                        <div class="bg-lagoon-900 text-sand-50 p-6 sm:p-7 flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-[0.25em] text-sand-300 block">Qizilqum Ekspeditsiya Chiptasi</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide mt-0.5">VOHA MIRAJI</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-3 py-1 rounded-full bg-lagoon-500/30 border border-lagoon-500/50 text-xs font-mono font-semibold" id="pass-code">VM-8492</span>
+                                <span class="text-[10px] text-sand-300 block mt-1">VIP RUXSATNOMA</span>
+                            </div>
+                        </div>
+
+                        <!-- Main Pass Body -->
+                        <div class="p-6 sm:p-7 space-y-6">
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-widest text-sand-800/60 block">Yo'lovchi / Mehmon</span>
+                                    <span id="pass-guest" class="font-serif text-2xl font-bold text-sand-900">Aziza Sodiqova</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] uppercase tracking-widest text-sand-800/60 block">Transfer</span>
+                                    <span class="text-xs font-bold text-clay-500"><i class="fa-solid fa-helicopter mr-1"></i> Buxoro / Navoiy 4x4</span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-sand-50 border editorial-border flex items-center gap-4">
+                                <img id="pass-img" src="" alt="Maskan" class="w-16 h-16 rounded-xl object-cover">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-wider text-lagoon-600 font-bold">Tanlangan Maskan</span>
+                                    <h4 id="pass-villa" class="font-serif text-xl font-bold text-sand-900">Marjon Suv Osti Kapsulasi</h4>
+                                    <span id="pass-depth" class="text-xs text-sand-800/75">Chuqurlik: -6 metr • 54 m²</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-4 text-xs">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-wider text-sand-800/60 block">Kelish sanasi</span>
+                                    <span id="pass-date" class="font-bold text-sand-900 text-sm mt-0.5 block">2026-12-13</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-wider text-sand-800/60 block">Muddat</span>
+                                    <span id="pass-nights" class="font-bold text-sand-900 text-sm mt-0.5 block">2 tun</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-wider text-sand-800/60 block">Qo'shimcha</span>
+                                    <span id="pass-addons" class="font-bold text-lagoon-600 text-sm mt-0.5 block">Tanlanmagan</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Perforated Divider -->
+                        <div class="ticket-divider border-t-2 border-dashed editorial-border mx-2"></div>
+
+                        <!-- Bottom Total & Barcode Strip -->
+                        <div class="p-6 sm:p-7 bg-sand-50/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-widest text-sand-800/60 block">Umumiy qiymat (nonushta va SPA kiritilgan)</span>
+                                <span id="pass-total" class="font-serif text-3xl font-bold text-sand-900">4,400,000 so'm</span>
+                            </div>
+                            <button type="button" id="copy-pass-btn" class="px-4 py-2.5 rounded-xl bg-sand-200/80 hover:bg-sand-300 text-sand-900 text-xs font-bold flex items-center gap-2 transition-colors">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="copy-btn-text">Kod nusxalash</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Inline Confirmation Message Banner (replaces alert) -->
+                    <div id="success-banner" class="hidden mt-4 p-4 rounded-2xl bg-lagoon-900 text-sand-50 text-sm flex items-center justify-between gap-3 shadow-lg">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-lagoon-500 text-xl"></i>
+                            <span>Chiptangiz ro'yxatga olindi! Konsyerjimiz tez orada bog'lanadi.</span>
+                        </div>
+                        <button type="button" id="hide-banner-btn" class="text-sand-300 hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= EDITORIAL FOOTER ================= -->
+    <footer class="bg-sand-900 text-sand-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between pb-10 border-b border-sand-200/15 gap-6">
+                <div>
+                    <span class="font-serif text-3xl font-bold text-white tracking-wide">VOHA MIRAJI</span>
+                    <p class="text-xs text-sand-300 mt-1">Qizilqum Geotermal Ko'li & Suv Osti Arxitekturasi • O'zbekiston</p>
+                </div>
+                <div class="flex flex-wrap gap-6 text-xs uppercase tracking-widest text-sand-300">
+                    <a href="#xarita" class="hover:text-white">Xarita</a>
+                    <a href="#maskanlar" class="hover:text-white">Maskanlar</a>
+                    <a href="#kun-tartibi" class="hover:text-white">Sarguzashtlar</a>
+                    <a href="#chipta" class="hover:text-white">Bron qilish</a>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-sand-300/70 gap-4">
+                <p>&copy; 2026 VOHA MIRAJI Desert & Underwater Resort. Barcha huquqlar himoyalangan.</p>
+                <p>Navoiy viloyati, Qizilqum qo'riqxonasi chegarasi • +998 (78) 150-44-00</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        const oasisSpots = [
+            {
+                id: 'underwater',
+                badge: 'Nuqta #01 • Suv Osti',
+                depth: 'Chuqurlik: -6 metr',
+                title: 'Marjon Suv Osti Kapsulasi',
+                shortLabel: 'Suv Osti Kapsulasi (-6m)',
+                price: 2200000,
+                area: '54 m²',
+                climate: '+23°C (Sokin)',
+                view: '180° Suv osti ko‘li',
+                image: 'https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?auto=format&fit=crop&w=900&q=80',
+                desc: 'Geotermal ko‘l tubida joylashgan, qalinligi 12 sm bo‘lgan shaffof akril gumbazli yotoqxona. Kechasi maxsus suv osti yoritgichlari yoqilganda, ko‘l baliqlari va mineral marjonlar xonangiz atrofida suzib yuradi.',
+                features: ['180° Akril gumbaz', 'Shaxsiy lift va pier', 'Suv osti yoritish tizimi']
+            },
+            {
+                id: 'dune',
+                badge: 'Nuqta #02 • Barxan Ichida',
+                depth: 'Balandlik: +14 metr',
+                title: 'Barxan Ichidagi Yer Osti Villa',
+                shortLabel: 'Barxan Yer Osti Villasi',
+                price: 1950000,
+                area: '72 m²',
+                climate: '+22°C (Tabiiy salqin)',
+                view: 'Cheksiz qum tepaliklari',
+                image: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80',
+                desc: 'Oltin qum barxani bag‘riga qurilgan, tashqaridan deyarli ko‘rinmaydigan tabiiy loy va tosh interyerli villa. Xususiy ochiq hovuz va quyosh botishini kuzatish ayvoniga ega.',
+                features: ['Xususiy issiq hovuz', 'Tabiiy termoregulyatsiya', 'Ochiq olovli patio']
+            },
+            {
+                id: 'floating',
+                badge: 'Nuqta #03 • Suv Ustida',
+                depth: 'Sath: 0 metr (Ko‘l yuzasi)',
+                title: 'Tuzli Ko‘l Ustidagi Suzuvchi Pavilyon',
+                shortLabel: 'Suzuvchi Ko‘l Pavilyoni',
+                price: 1750000,
+                area: '48 m²',
+                climate: '+24°C (Yengil shabada)',
+                view: '360° Feruza ko‘l va sahro',
+                image: 'https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80',
+                desc: 'To‘g‘ridan-to‘g‘ri mineral ko‘l yuzasida qalqib turuvchi yog‘och va shisha pavilyon. Yotoqxonadan bir qadam tashlab +34°C li shifobaxsh suvga tushishingiz mumkin.',
+                features: ['To‘g‘ridan-to‘g‘ri suvga tushish', 'Shisha pol qismi', 'Quyosh terassasi']
+            },
+            {
+                id: 'crater',
+                badge: 'Nuqta #04 • Baland Nuqta',
+                depth: 'Balandlik: +38 metr',
+                title: 'Meteorit Krateri Observatoriyasi',
+                shortLabel: 'Krater Observatoriya Suiti',
+                price: 2450000,
+                area: '64 m²',
+                climate: '+21°C (Tungi musaffo)',
+                view: 'Sahro ufqi va Somon Yo‘li',
+                image: 'https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=900&q=80',
+                desc: 'Vohaning eng baland qoyali nuqtasida joylashgan gumbazli suite. Shaxsiy observatoriya teleskopi va ochiq osmon ostidagi tosh vannaga ega.',
+                features: ['Shaxsiy teleskop', 'Ochiq tosh vanna', 'Panorama ufq manzarasi']
+            }
+        ];
+
+        let bookingState = {
+            spotId: 'underwater',
+            nights: 2,
+            addonsCost: 0,
+            addonsList: []
+        };
+
+        function formatSum(val) {
+            return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " so'm";
+        }
+
+        // Update Interactive Map Inspector
+        function selectMapSpot(spotId) {
+            const spot = oasisSpots.find(s => s.id === spotId) || oasisSpots[0];
+            
+            document.getElementById('spot-badge').textContent = spot.badge;
+            document.getElementById('spot-depth').innerHTML = `<i class="fa-solid fa-layer-group text-clay-500 mr-1"></i> ${spot.depth}`;
+            document.getElementById('spot-image').src = spot.image;
+            document.getElementById('spot-title').textContent = spot.title;
+            document.getElementById('spot-desc').textContent = spot.desc;
+            document.getElementById('spot-climate').textContent = spot.climate;
+            document.getElementById('spot-view').textContent = spot.view;
+
+            // Highlight active pin
+            document.querySelectorAll('.map-pin').forEach(pin => {
+                const ripple = pin.querySelector('.animate-ripple');
+                if (ripple) ripple.remove();
+                if (pin.dataset.spot === spotId) {
+                    const span = document.createElement('span');
+                    span.className = 'absolute inset-0 rounded-full bg-white animate-ripple';
+                    pin.prepend(span);
+                }
+            });
+
+            // Sync booking button on inspector
+            document.getElementById('spot-book-btn').onclick = () => {
+                chooseVillaForPass(spot.id);
+            };
+        }
+
+        // Render Villas Grid
+        function renderVillas() {
+            const grid = document.getElementById('villas-grid');
+            grid.innerHTML = oasisSpots.map(spot => `
+                <article class="bg-sand-50 rounded-3xl overflow-hidden border editorial-border flex flex-col justify-between group hover:shadow-xl transition-all duration-300">
+                    <div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img 
+                                src="${spot.image}" 
+                                onerror="this.src='https://placehold.co/800x500/E5D8C3/0E6B70?text=${encodeURIComponent(spot.title)}'"
+                                alt="${spot.title}" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            >
+                            <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-sand-50/95 backdrop-blur-md text-xs font-bold text-sand-900 border editorial-border">
+                                ${spot.depth} • ${spot.area}
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-8">
+                            <span class="text-xs font-bold uppercase tracking-widest text-lagoon-600">${spot.badge}</span>
+                            <h3 class="font-serif text-3xl font-bold text-sand-900 mt-1 mb-3">${spot.title}</h3>
+                            <p class="text-sand-800 text-sm leading-relaxed mb-5">${spot.desc}</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${spot.features.map(f => `
+                                    <span class="px-3 py-1 rounded-full bg-sand-100 text-sand-900 text-xs font-medium border editorial-border">
+                                        ${f}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 py-5 bg-sand-100/70 border-t editorial-border flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-sand-800/70 block">1 tunlik ekspeditsiya</span>
+                            <span class="font-serif text-2xl font-bold text-sand-900">${formatSum(spot.price)}</span>
+                        </div>
+                        <button type="button" onclick="chooseVillaForPass('${spot.id}')" class="px-5 py-2.5 rounded-full bg-sand-900 hover:bg-lagoon-600 text-white text-xs font-bold uppercase tracking-wider transition-colors">
+                            Chiptaga qo'shish
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Choose villa and scroll to boarding pass
+        window.chooseVillaForPass = function(spotId) {
+            bookingState.spotId = spotId;
+            document.getElementById('villa-select').value = spotId;
+            updateBoardingPass();
+            document.getElementById('chipta').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // Update Live Digital Boarding Pass
+        function updateBoardingPass() {
+            const spot = oasisSpots.find(s => s.id === bookingState.spotId) || oasisSpots[0];
+            const guestName = document.getElementById('traveler-name').value.trim() || 'Aziz Mehmon';
+            const arrivalDate = document.getElementById('arrival-date').value || '2026-12-13';
+            const total = (spot.price * bookingState.nights) + bookingState.addonsCost;
+
+            document.getElementById('pass-guest').textContent = guestName;
+            document.getElementById('pass-img').src = spot.image;
+            document.getElementById('pass-villa').textContent = spot.title;
+            document.getElementById('pass-depth').textContent = `${spot.depth} • ${spot.area}`;
+            document.getElementById('pass-date').textContent = arrivalDate;
+            document.getElementById('pass-nights').textContent = `${bookingState.nights} tun`;
+            document.getElementById('pass-addons').textContent = bookingState.addonsList.length > 0 ? bookingState.addonsList.join(', ') : 'Tanlanmagan';
+            document.getElementById('pass-total').textContent = formatSum(total);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVillas();
+            selectMapSpot('underwater');
+
+            // Populate select
+            const select = document.getElementById('villa-select');
+            select.innerHTML = oasisSpots.map(s => `<option value="${s.id}">${s.title} (${formatSum(s.price)}/tun)</option>`).join('');
+
+            // Set tomorrow as default date
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('arrival-date').valueAsDate = tomorrow;
+
+            updateBoardingPass();
+
+            // Mobile menu
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+            // Map pins click
+            document.querySelectorAll('.map-pin').forEach(pin => {
+                pin.addEventListener('click', () => selectMapSpot(pin.dataset.spot));
+            });
+
+            // Form live listeners
+            select.addEventListener('change', (e) => {
+                bookingState.spotId = e.target.value;
+                updateBoardingPass();
+            });
+            document.getElementById('traveler-name').addEventListener('input', updateBoardingPass);
+            document.getElementById('arrival-date').addEventListener('change', updateBoardingPass);
+
+            document.getElementById('plus-day').addEventListener('click', () => {
+                if (bookingState.nights < 10) {
+                    bookingState.nights++;
+                    document.getElementById('stay-days').value = bookingState.nights;
+                    updateBoardingPass();
+                }
+            });
+            document.getElementById('minus-day').addEventListener('click', () => {
+                if (bookingState.nights > 1) {
+                    bookingState.nights--;
+                    document.getElementById('stay-days').value = bookingState.nights;
+                    updateBoardingPass();
+                }
+            });
+
+            document.querySelectorAll('.exp-check').forEach(chk => {
+                chk.addEventListener('change', () => {
+                    let sum = 0;
+                    let labels = [];
+                    document.querySelectorAll('.exp-check:checked').forEach(c => {
+                        sum += parseInt(c.dataset.cost, 10);
+                        labels.push(c.dataset.label);
+                    });
+                    bookingState.addonsCost = sum;
+                    bookingState.addonsList = labels;
+                    updateBoardingPass();
+                });
+            });
+
+            // Copy Pass Code (using execCommand for iframe compatibility)
+            document.getElementById('copy-pass-btn').addEventListener('click', () => {
+                const code = document.getElementById('pass-code').textContent;
+                const tempInput = document.createElement('input');
+                tempInput.value = code;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                const btnText = document.getElementById('copy-btn-text');
+                btnText.textContent = 'Nusxalandi!';
+                setTimeout(() => { btnText.textContent = 'Kod nusxalash'; }, 2000);
+            });
+
+            // Form Submit
+            document.getElementById('expedition-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const newCode = 'VM-' + Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('pass-code').textContent = newCode;
+                updateBoardingPass();
+                document.getElementById('success-banner').classList.remove('hidden');
+            });
+
+            document.getElementById('hide-banner-btn').addEventListener('click', () => {
+                document.getElementById('success-banner').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
